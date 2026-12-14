@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVK Interiors | Portfolio</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+        header { width: 100%; background: #333; color: white; text-align: center; padding: 1rem 0; }
+        h1 { margin: 0; font-size: 1.5rem; }
+        nav { margin-top: 10px; }
+        nav a { color: white; margin: 0 10px; text-decoration: none; font-size: 0.9rem; }
+        main { width: 80%; max-width: 800px; padding: 20px 0; }
+        .upload-section { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px; text-align: center; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .project-card { border: 1px solid #ccc; border-radius: 5px; overflow: hidden; }
+        .project-card img { width: 100%; height: 150px; object-fit: cover; }
+        .project-info { padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SVK Interiors</h1>
+        <nav>
+            <a href="#portfolio">Portfolio</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="upload-section">
+            <h3>Add Project</h3>
+            <input type="text" id="title" placeholder="Project Title">
+            <input type="file" id="imageInput" accept="image/*">
+            <button onclick="addProject()">Add to Portfolio</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio">
+            <!-- Projects will appear here -->
+        </div>
+    </main>
+
+    <script>
+        function addProject() {
+            const titleInput = document.getElementById('title');
+            const fileInput = document.getElementById('imageInput');
+            const portfolio = document.getElementById('portfolio');
+
+            if (!fileInput.files[0]) {
+                alert("Please select an image.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    <img src="${e.target.result}" alt="${titleInput.value}">
+                    <div class="project-info">
+                        <h3>${titleInput.value || 'Project'}</h3>
+                    </div>
+                `;
+                portfolio.appendChild(card);
+                titleInput.value = '';
+                fileInput.value = '';
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+    </script>
+</body>
+</html>
